@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
-function TaskForm({createTask}) {
+function TaskForm({ createTask }) {
   const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
   const handleSubmit = (e) => {
     e.preventDefault();
     // const newTask = {
@@ -11,15 +12,23 @@ function TaskForm({createTask}) {
     // }
     // //console.log(newTask)
     // createTask(newTask)
-    createTask(title);
+    createTask({title,description});
+    setDescription('')
+    setTitle('')
   };
   return (
     <form onSubmit={handleSubmit}>
       <input
         placeholder="Escribe tu tarea"
         onChange={(e) => setTitle(e.target.value)}
-      ></input>
-
+        value={title}
+        autoFocus
+      />
+      <textarea
+        placeholder="Escribe la descripcion de la tarea"
+        onChange={(e) => setDescription(e.target.value)}
+        value={description}
+      ></textarea>
       <button>Guardar</button>
     </form>
   );
