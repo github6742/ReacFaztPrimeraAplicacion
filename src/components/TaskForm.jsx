@@ -1,8 +1,14 @@
-import { useState } from "react";
+import { useState  } from "react";
+// import { TaskContext } from "../context/TaskContext";
 
 function TaskForm({ createTask }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+
+  // const valor = useContext(TaskContext)
+  // console.log("Desde TaskForm: " + valor)
+
+
   const handleSubmit = (e) => {
     e.preventDefault();
     // const newTask = {
