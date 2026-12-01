@@ -4,12 +4,14 @@ import TaskForm from "./components/TaskForm";
 
 function App() {
   return (
-    <>
+    <main className="bg-zinc-900 h-screen p-10">
       {/* <TaskForm createTask={createTask} />
       <TaskList tasks={tasks} deleteTask={deleteTask} /> */}
-      <TaskForm />
+     <div className="container mx-auto">
+       <TaskForm />
       <TaskList />
-    </>
+     </div>
+    </main>
   );
 }
 
